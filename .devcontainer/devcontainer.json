@@ -4,12 +4,19 @@
     "customizations": {
         "vscode": {
             "extensions": [
+                "github.vscode-pull-request-github",
                 "ms-azuretools.vscode-docker",
-                "redhat.ansible",
                 "ms-python.python",
+                "redhat.ansible",
                 "redhat.vscode-yaml",
                 "samuelcolvin.jinjahtml"
-            ]
+            ],
+            "settings": {
+                "git.enableCommitSigning": true,
+                "git.config": {
+                    "gpg.format": "ssh"
+                }
+            }
         }
     },
     "features": {
@@ -20,6 +27,11 @@
             "moby": false
         }
     },
-    // Use 'postCreateCommand' to run commands after the container is created.
-    "postCreateCommand": "python --version && ansible --version"
+    "remoteEnv": {
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PAGER": "cat"
+    },
+    "postCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/post-create.sh ${containerWorkspaceFolder}",
+    "postStartCommand": "git config --global gpg.format ssh"
 }
