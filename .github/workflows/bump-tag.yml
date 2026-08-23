@@ -3,6 +3,7 @@ name: Bump Patch Tag
 on:
   repository_dispatch:
     types: [base-image-updated]
+  workflow_dispatch:
 
 permissions:
   contents: write
