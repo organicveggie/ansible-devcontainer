@@ -10,7 +10,7 @@
 
 ---
 
-These images are built on top of [python:3.14, python:3.13, python:3.12](https://hub.docker.com/_/python), include the latest release of Ansible, and have [`Docker`](https://www.docker.com/) container-outside-container support.
+These Dev Container images are built on top of the [organicveggie.docker-ansible](https://github.com/organicveggie/docker-ansible) container images, which includes one of Python 3.14/3.13/3.12, as well as the latest release of [Ansible](https://docs.ansible.com), and have [`Docker`](https://www.docker.com/) container-outside-container support.
 
 More details on ADT can be found in <https://ansible.readthedocs.io/projects/dev-tools/>.
 
